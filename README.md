@@ -75,8 +75,11 @@ Mesure sur 44 enregistrements : 22 phrases d'enfant synthétiques (Kokoro, voix 
 |---|---|---|
 | Whisper Tiny seul | 41 % | 1,6 s |
 | + prompt de vocabulaire selon la question | 70 % | 1,7 s |
-| + correspondance phonétique française | **77 %** | 1,7 s |
+| + correspondance phonétique française | 77 % | 1,7 s |
+| **Config livrée** : mots de commande retirés du prompt hors menu (évite un « Arrêtes » intempestif observé en test) + multi-fil | **75 %** | **0,9 s** |
 | Whisper **Base** (pour comparaison) | 70 % | 3,3 s → écarté |
+
+Compromis assumé : avec la config livrée, un « arrête » mal articulé peut ne pas être compris (Nino reformule, l'enfant peut redire « stop »), plutôt qu'une phrase quelconque qui arrêterait la partie.
 
 Limite : ce sont des voix **synthétiques**. La précision sur de vraies voix d'enfants de 3 à 5 ans **n'a pas été mesurée**. C'est le premier essai à faire, avec des adultes puis des enfants.
 
@@ -128,8 +131,15 @@ node tools/clip-corpus.mjs tools/.clips.txt && KOKORO_DIR=… python tools/build
 NODE_PATH=$(npm root -g) node tests/browser/e2e.cjs http://127.0.0.1:5174/ test-results
 ```
 
-## Hébergement
+## Hébergement — étape restante
 
-Le build de production se trouve dans `docs/`, avec les modèles et le runtime WebAssembly. Ce dossier est servi par GitHub Pages depuis la branche du POC. Le dépôt étant public, le lien l'est aussi : il est **non référencé, mais pas privé**.
+Le build de production est prêt dans `docs/`, avec les modèles et le runtime WebAssembly. Il a été testé tel quel sous un sous-chemin, comme sur GitHub Pages, y compris en mode avion.
+L'environnement de développement n'a pas pu activer GitHub Pages : l'API est refusée par le proxy. **Étape manuelle (1 minute)** :
+
+1. GitHub → dépôt **OVZegla/Holoenfant** → *Settings* → *Pages*.
+2. *Source* : **Deploy from a branch** → branche **`claude/new-session-95bozz`**, dossier **`/docs`** → *Save*.
+3. Après 1 à 2 minutes, le lien est **https://ovzegla.github.io/Holoenfant/** (HTTPS, ouvrable directement sur iPhone).
+
+Le dépôt étant public, le lien l'est aussi : il est **non référencé, mais pas privé**. Pour un lien privé, il faut un hébergement avec accès restreint (Pages privé sur un plan payant, ou autre hébergeur statique HTTPS).
 
 Fiche des assets et licences : [ASSETS.md](ASSETS.md).

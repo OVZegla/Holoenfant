@@ -22,7 +22,7 @@ const ROUTE_CAVE = ['grotte', 'la grotte', 'caverne', 'grottes', 'crotte', 'la c
 
 // Nombres (avec quelques homophones fréquents de la transcription)
 const NUMBERS = [
-  [0, ['zero', 'aucune', 'aucun', 'rien du tout', '0']], [1, ['un', 'une', '1', 'hein un', 'juste une']], [2, ['deux', 'deu', 'de', '2', 'ceux', 'eux']],
+  [0, ['zero', 'aucune', 'aucun', 'rien du tout', '0']], [1, ['un', 'une', '1', 'hein un', 'juste une']], [2, ['deux', 'deu', 'de', '2', 'ceux', 'eux', 'des', 'deuz']],
   [3, ['trois', 'troi', 'toi', 'trou', '3', 'quoi trois']], [4, ['quatre', 'catre', 'katre', 'quatres', '4', 'cat']], [5, ['cinq', 'sinq', 'saint', 'sain', 'cinque', '5', 'zinc']],
   [6, ['six', 'sis', 'scie', 'cis', '6']], [7, ['sept', 'set', 'cette', 'sete', '7']], [8, ['huit', 'ouit', 'wheat', '8']], [9, ['neuf', '9']], [10, ['dix', 'dis', '10']],
 ];
