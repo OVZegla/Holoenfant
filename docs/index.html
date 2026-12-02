@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nino" />
+  <meta name="theme-color" content="#0b1026" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <title>Les mondes de Nino — POC</title>
+  <script type="module" crossorigin src="./assets/main-CEW8a6zo.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-Bpm-mm8I.css">
+</head>
+<body>
+  <!-- Scène enfant : aucun texte, bouton ni menu pendant la partie -->
+  <div id="stage" aria-hidden="true"></div>
+
+  <!-- Espace adulte (séparé de la scène) -->
+  <main id="adult">
+    <header>
+      <h1>Les mondes de Nino</h1>
+      <p class="sub">POC voix + 3D · profil maternelle (jusqu'à 5 ans) · tout s'exécute sur l'appareil</p>
+    </header>
+
+    <section class="card launch">
+      <div id="loadState" class="load"><div class="bar"><i id="loadBar"></i></div><span id="loadText">Préparation…</span></div>
+      <button id="launch" disabled>Lancer l'aventure</button>
+      <p class="hint">Un seul geste : active le son, demande l'accès au micro, puis la scène passe en plein écran.
+        Pendant la partie, tout se fait à la voix. <b>Pour revenir ici : appui long à deux doigts (2 s)</b> ou touche Échap.</p>
+      <p id="micState" class="hint"></p>
+    </section>
+
+    <section class="card">
+      <h2>Profil d'affichage</h2>
+      <div class="seg" role="radiogroup">
+        <label><input type="radio" name="profile" value="phone" checked /> Téléphone <small>(simulation visuelle du volume)</small></label>
+        <label><input type="radio" name="profile" value="box" /> Boîte <small>(écran transparent)</small></label>
+      </div>
+      <details id="boxSettings">
+        <summary>Réglages de la boîte (à comparer sur la dalle réelle)</summary>
+        <div class="grid">
+          <label>Fond <select id="bgMode"><option value="black">Noir (OLED transparent)</option><option value="white">Blanc (LCD transparent)</option><option value="color">Couleur</option><option value="decor">Décor complet</option></select></label>
+          <label>Couleur <input type="color" id="bgColor" value="#000000" /></label>
+          <label>Opacité du décor <input type="range" id="decorOpacity" min="0" max="1" step="0.05" value="0.25" /></label>
+          <label><input type="checkbox" id="clean" checked /> Vue épurée</label>
+          <label>Hauteur caméra <input type="range" id="camY" min="0.4" max="2.6" step="0.02" value="1.45" /></label>
+          <label>Distance <input type="range" id="camZ" min="3.5" max="14" step="0.05" value="8.4" /></label>
+          <label>Champ (°) <input type="range" id="camFov" min="18" max="55" step="1" value="34" /></label>
+          <label>Ancrage sol (y) <input type="range" id="anchorY" min="-1.2" max="1.2" step="0.01" value="0" /></label>
+          <label>Taille de Nino <input type="range" id="ninoScale" min="0.6" max="1.5" step="0.01" value="1" /></label>
+          <label>Ombre de contact <input type="range" id="shadowK" min="0" max="1" step="0.05" value="0.7" /></label>
+        </div>
+        <button id="resetBox" class="ghost">Réinitialiser</button>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Voix</h2>
+      <div class="grid">
+        <label>Mode <select id="voiceMode">
+          <option value="auto">Automatique (recommandé)</option>
+          <option value="kokoro">Kokoro en direct pour tout</option>
+          <option value="clips-system">Clips Kokoro + voix système pour les histoires</option>
+          <option value="system">Voix système uniquement</option>
+        </select></label>
+        <label>Voix système <select id="sysVoice"></select></label>
+        <label>Hauteur voix système <input type="range" id="sysPitch" min="0.8" max="2" step="0.05" value="1.4" /></label>
+        <label>Volume <input type="range" id="volume" min="0.2" max="1" step="0.05" value="1" /></label>
+        <label><input type="checkbox" id="micOff" checked /> Couper le micro pendant que Nino parle</label>
+        <label><input type="checkbox" id="showText" /> Mode test : afficher la dernière transcription (non conservée)</label>
+      </div>
+      <button id="testVoice" class="ghost">Écouter Nino</button>
+    </section>
+
+    <section class="card">
+      <h2>Diagnostic</h2>
+      <ul id="diag" class="diag"></ul>
+    </section>
+
+    <section class="card notice">
+      <h2>Ce qui s'exécute ici</h2>
+      <ul>
+        <li><b>Reconnaissance vocale</b> : Whisper Tiny (ONNX quantifié) dans un worker WebAssembly, sur l'appareil.</li>
+        <li><b>Compréhension et histoires</b> : lexique français + intrigues relues, sans modèle de langage.</li>
+        <li><b>Voix de Nino</b> : Kokoro-82M (clips préenregistrés + synthèse locale si l'appareil est assez rapide), sinon voix système française locale.</li>
+        <li><b>Téléchargé une fois</b> au premier lancement (~110 Mo), puis gardé en cache pour jouer hors ligne.</li>
+        <li><b>Jamais</b> : envoi de la voix ou du texte, compte, clé API, historique, enregistrement audio, caméra, suivi.</li>
+      </ul>
+      <p>Plein écran sur iPhone : Safari ne masque pas sa barre dans un onglet. Utilisez <b>Partager → Sur l'écran d'accueil</b>, puis ouvrez « Nino » depuis l'icône : la scène s'affiche sans barre.</p>
+      <p><a href="./ASSETS.html" target="_blank" rel="noopener">Fiche des assets et licences</a></p>
+    </section>
+  </main>
+
+  <div id="testText" hidden></div>
+</body>
+</html>

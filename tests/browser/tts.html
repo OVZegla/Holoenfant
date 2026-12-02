@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>Test Kokoro local</title><pre id="log"></pre>
+<script type="module">
+const log = (...a) => { document.getElementById('log').textContent += a.join(' ') + '\n'; console.log(...a); };
+const base = new URL('../../', import.meta.url).href;
+const w = new Worker(new URL('../../src/voice/tts.worker.js', import.meta.url), { type: 'module' });
+let id = 0; const pend = new Map(); let ready;
+const readyP = new Promise((r) => (ready = r));
+w.onmessage = (e) => { const m = e.data; if (m.type === 'ready') ready(m); else if (m.type === 'error') { log('ERR', m.message); window.done = true; } else if (m.id) pend.get(m.id)(m); };
+const call = (msg) => new Promise((r) => { const i = ++id; pend.set(i, r); w.postMessage({ ...msg, id: i }); });
+window.results = [];
+(async () => {
+  const t0 = performance.now(); w.postMessage({ type: 'load', base });
+  const r = await readyP; log('prêt', JSON.stringify(r), Math.round(performance.now() - t0));
+  for (const t of ["Il était une fois un renard.", "Le renard veut aller sur la Lune.", "Mais il y a un problème : le renard ne sait pas quel chemin prendre.", "Qu'est-ce qui peut aider le renard : la carte, ou la longue-vue ?", "Grâce à la carte, et grâce au petit robot, le renard a fait son voyage."]) {
+    const a = await call({ type: 'synth', text: t, speed: 0.83 });
+    const res = { text: t, ms: a.ms, audioS: +(a.audio.length / 24000).toFixed(2), rtf: +(a.ms / 1000 / (a.audio.length / 24000)).toFixed(2), misses: a.misses };
+    window.results.push(res); log(JSON.stringify(res));
+  }
+  window.done = true;
+})();
+</script>

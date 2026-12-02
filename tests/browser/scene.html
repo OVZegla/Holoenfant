@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prévisualisation scène</title>
+<style>html,body{margin:0;height:100%;background:#000}#stage{position:fixed;inset:0}</style>
+<div id="stage"></div>
+<script type="module">
+import { Stage } from '../../src/scene/stage.js';
+import * as THREE from 'three';
+const q = new URLSearchParams(location.search);
+const settings = { profile: q.get('profile') || 'phone', bgMode: q.get('bg') || 'black', bgColor: '#000000', decorOpacity: +(q.get('op') ?? 0.25), clean: q.get('clean') !== '0', camY: 1.35, camZ: 6.6, camFov: 34, anchorY: 0, ninoScale: 1, shadowK: 0.7 };
+const stage = new Stage(document.getElementById('stage'), settings);
+await stage.load(new URL('../../public/', import.meta.url).href.replace('/public/', '/'));
+stage.start();
+window.stage = stage;
+const steps = (q.get('steps') || '').split(';').filter(Boolean);
+for (const s of steps) {
+  const [cmd, arg] = s.split(':');
+  if (cmd === 'costume') stage.nino.setCostume(arg, true);
+  else if (cmd === 'wait') await new Promise((r) => setTimeout(r, +arg));
+  else if (cmd === 'gesture') stage.nino.gesture(arg, { at: stage.chest.position.clone(), hold: 6000 });
+  else if (cmd === 'mouth') stage.nino.setVoiceLevel(+arg);
+  else if (cmd === 'yaw') stage.nino.turnTo(+arg);
+  else if (cmd === 'cam') { const c = arg.split(',').map(Number); stage.focusLocked = true; stage.camFocus.pos.set(c[0], c[1], c[2]); stage.camFocus.look.set(c[3], c[4], c[5]); stage.camCur.pos.copy(stage.camFocus.pos); stage.camCur.look.copy(stage.camFocus.look); stage.settings.profile = 'box'; }
+  else if (cmd === 'do') { const [n, ...rest] = arg.split(','); const o = {}; for (const kv of rest) { const [k, v] = kv.split('='); o[k] = isNaN(+v) ? v : +v; } await stage.do(n, o); }
+}
+window.done = true;
+</script>

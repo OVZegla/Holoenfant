@@ -1,0 +1,222 @@
+[
+ {
+  "file": "00_enfant.wav",
+  "text": "Je veux le costume de pirate.",
+  "variant": "enfant"
+ },
+ {
+  "file": "00_enfant_bruit.wav",
+  "text": "Je veux le costume de pirate.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "01_enfant.wav",
+  "text": "Raconte une histoire avec un renard qui veut aller sur la Lune.",
+  "variant": "enfant"
+ },
+ {
+  "file": "01_enfant_bruit.wav",
+  "text": "Raconte une histoire avec un renard qui veut aller sur la Lune.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "02_enfant.wav",
+  "text": "Allons dans la grotte.",
+  "variant": "enfant"
+ },
+ {
+  "file": "02_enfant_bruit.wav",
+  "text": "Allons dans la grotte.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "03_enfant.wav",
+  "text": "Il en manque trois.",
+  "variant": "enfant"
+ },
+ {
+  "file": "03_enfant_bruit.wav",
+  "text": "Il en manque trois.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "04_enfant.wav",
+  "text": "Un indice.",
+  "variant": "enfant"
+ },
+ {
+  "file": "04_enfant_bruit.wav",
+  "text": "Un indice.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "05_enfant.wav",
+  "text": "Répète.",
+  "variant": "enfant"
+ },
+ {
+  "file": "05_enfant_bruit.wav",
+  "text": "Répète.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "06_enfant.wav",
+  "text": "On recommence.",
+  "variant": "enfant"
+ },
+ {
+  "file": "06_enfant_bruit.wav",
+  "text": "On recommence.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "07_enfant.wav",
+  "text": "Arrête.",
+  "variant": "enfant"
+ },
+ {
+  "file": "07_enfant_bruit.wav",
+  "text": "Arrête.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "08_enfant.wav",
+  "text": "La plage.",
+  "variant": "enfant"
+ },
+ {
+  "file": "08_enfant_bruit.wav",
+  "text": "La plage.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "09_enfant.wav",
+  "text": "Un dauphin.",
+  "variant": "enfant"
+ },
+ {
+  "file": "09_enfant_bruit.wav",
+  "text": "Un dauphin.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "10_enfant.wav",
+  "text": "Deux lapins qui deviennent amis.",
+  "variant": "enfant"
+ },
+ {
+  "file": "10_enfant_bruit.wav",
+  "text": "Deux lapins qui deviennent amis.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "11_enfant.wav",
+  "text": "Un pirate qui a peur de l'eau.",
+  "variant": "enfant"
+ },
+ {
+  "file": "11_enfant_bruit.wav",
+  "text": "Un pirate qui a peur de l'eau.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "12_enfant.wav",
+  "text": "Plus facile.",
+  "variant": "enfant"
+ },
+ {
+  "file": "12_enfant_bruit.wav",
+  "text": "Plus facile.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "13_enfant.wav",
+  "text": "Explorateur.",
+  "variant": "enfant"
+ },
+ {
+  "file": "13_enfant_bruit.wav",
+  "text": "Explorateur.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "14_enfant.wav",
+  "text": "Il en manque deux.",
+  "variant": "enfant"
+ },
+ {
+  "file": "14_enfant_bruit.wav",
+  "text": "Il en manque deux.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "15_enfant.wav",
+  "text": "Et il y a un chat.",
+  "variant": "enfant"
+ },
+ {
+  "file": "15_enfant_bruit.wav",
+  "text": "Et il y a un chat.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "16_enfant.wav",
+  "text": "J'ai mal.",
+  "variant": "enfant"
+ },
+ {
+  "file": "16_enfant_bruit.wav",
+  "text": "J'ai mal.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "17_enfant.wav",
+  "text": "Cinq.",
+  "variant": "enfant"
+ },
+ {
+  "file": "17_enfant_bruit.wav",
+  "text": "Cinq.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "18_enfant.wav",
+  "text": "Le coffre.",
+  "variant": "enfant"
+ },
+ {
+  "file": "18_enfant_bruit.wav",
+  "text": "Le coffre.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "19_enfant.wav",
+  "text": "Une histoire.",
+  "variant": "enfant"
+ },
+ {
+  "file": "19_enfant_bruit.wav",
+  "text": "Une histoire.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "20_enfant.wav",
+  "text": "La lanterne.",
+  "variant": "enfant"
+ },
+ {
+  "file": "20_enfant_bruit.wav",
+  "text": "La lanterne.",
+  "variant": "enfant_bruit"
+ },
+ {
+  "file": "21_enfant.wav",
+  "text": "La suite.",
+  "variant": "enfant"
+ },
+ {
+  "file": "21_enfant_bruit.wav",
+  "text": "La suite.",
+  "variant": "enfant_bruit"
+ }
+]
